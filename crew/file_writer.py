@@ -1,11 +1,13 @@
+"""File writer tool for CrewAI agents."""
 import os
 import logging
+from typing import Dict
 from crewai.tools import tool
 
 logger = logging.getLogger(__name__)
 
 # Track files that have been created
-created_files = {}
+created_files: Dict[str, str] = {}
 
 @tool("Create a file with specific content")
 def write_file(filepath: str, content: str) -> bool:

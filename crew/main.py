@@ -5,9 +5,9 @@ import json
 from datetime import datetime
 from crewai import Crew, Process
 
-import agents
-from file_writer import write_file
-from task_factory import TaskFactory
+from . import agents
+from .file_writer import write_file
+from .task_factory import TaskFactory
 
 # Configure logging
 logging.basicConfig(
@@ -20,7 +20,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-def main():
+def main() -> None:
+    """Main entry point for the CrewAI Development System."""
     try:
         logger.info("Starting CrewAI Development Process")
         print("\n🚀 CrewAI Development System 🚀")
@@ -28,8 +29,16 @@ def main():
         
         # Get project information
         project_name = input("Enter the project name: ").strip()
+        if not project_name:
+            raise ValueError("Project name cannot be empty")
+
         project_description = input("Enter a detailed description of the project: ").strip()
+        if not project_description:
+            raise ValueError("Project description cannot be empty")
+
         features = input("List key features (comma separated): ").strip()
+        if not features:
+            raise ValueError("Features cannot be empty")
         
         # Add hint about Streamlit as default
         technology_stack = input("Enter the technology stack (leave blank for Streamlit-based solution): ").strip()

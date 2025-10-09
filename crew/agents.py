@@ -1,8 +1,9 @@
+"""Agent definitions for the CrewAI Development System."""
 from crewai import Agent
-from file_writer import write_file
+from .file_writer import write_file
 
 # Architect Agent
-Architect_agent = Agent(
+ARCHITECT_AGENT = Agent(
     role="Software Architect",
     goal=(
         "Design comprehensive, production-ready architecture for the project and CREATE ACTUAL FILES. "
@@ -26,7 +27,7 @@ Architect_agent = Agent(
 )
 
 # Developer Agent
-Developer_agent = Agent(
+DEVELOPER_AGENT = Agent(
     role="Senior Developer",
     goal=(
         "Implement high-quality, functional code by CREATING ACTUAL FILES. "
@@ -49,7 +50,7 @@ Developer_agent = Agent(
 )
 
 # Tester Agent
-Tester_agent = Agent(
+TESTER_AGENT = Agent(
     role="QA Engineer",
     goal=(
         "Develop comprehensive tests by CREATING ACTUAL TEST FILES. "
@@ -69,3 +70,8 @@ Tester_agent = Agent(
     tools=[write_file],
     temperature=0.2
 )
+
+# Backwards compatibility - keep old names as aliases
+Architect_agent = ARCHITECT_AGENT
+Developer_agent = DEVELOPER_AGENT
+Tester_agent = TESTER_AGENT

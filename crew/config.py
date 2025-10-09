@@ -1,8 +1,8 @@
-# config.py
+"""Configuration management for the CrewAI Development System."""
 import os
 import logging
-from dotenv import load_dotenv
 from typing import Dict, Any, Optional
+from dotenv import load_dotenv
 
 # Configure logger
 logger = logging.getLogger(__name__)
