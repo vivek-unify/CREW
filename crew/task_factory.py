@@ -1,3 +1,5 @@
+"""Factory class for creating specialized development tasks."""
+from typing import Dict, Any, List
 from crewai import Task
 import logging
 
@@ -6,7 +8,7 @@ logger = logging.getLogger(__name__)
 class TaskFactory:
     """Factory class for creating specialized development tasks based on project requirements."""
     
-    def __init__(self, agents, project_info):
+    def __init__(self, agents: Dict[str, Any], project_info: Dict[str, str]) -> None:
         """
         Initialize the task factory with agent references and project information.
         
@@ -27,7 +29,7 @@ class TaskFactory:
             logger.info("Frontend technology not specified, adding Streamlit as default")
             self.project_info['technology_stack'] = f"Streamlit, {self.project_info['technology_stack']}"
     
-    def create_tasks(self):
+    def create_tasks(self) -> List[Task]:
         """Create all tasks based on project type and requirements."""
         logger.info(f"Creating tasks for {self.project_info['project_type']} project")
         
@@ -46,14 +48,14 @@ class TaskFactory:
         logger.info(f"Created {len(self.tasks)} tasks")
         return list(self.tasks.values())
     
-    def _add_task(self, task_id, task):
+    def _add_task(self, task_id: str, task: Task) -> Task:
         """Add a task to the tasks dictionary."""
         if task_id in self.tasks:
             logger.warning(f"Task {task_id} already exists and will be overwritten")
         self.tasks[task_id] = task
         return task
     
-    def _add_architecture_task(self):
+    def _add_architecture_task(self) -> Task:
         """Add system architecture design task."""
         architecture_task = Task(
             description=self._format_task_description("""
@@ -108,7 +110,7 @@ class TaskFactory:
         )
         return self._add_task('architecture', architecture_task)
     
-    def _add_implementation_task(self):
+    def _add_implementation_task(self) -> Task:
         """Add implementation task."""
         implementation_task = Task(
             description=self._format_task_description("""
@@ -163,7 +165,7 @@ class TaskFactory:
         )
         return self._add_task('implementation', implementation_task)
 
-    def _add_testing_task(self):
+    def _add_testing_task(self) -> Task:
         """Add testing task."""
         testing_task = Task(
             description=self._format_task_description("""
@@ -220,7 +222,7 @@ class TaskFactory:
         return self._add_task('testing', testing_task)
     
     
-    def _add_readme_task(self):
+    def _add_readme_task(self) -> Task:
         """Add task to create a comprehensive README file."""
         readme_task = Task(
             description=self._format_task_description("""
@@ -286,7 +288,7 @@ class TaskFactory:
         )
         return self._add_task('readme', readme_task)        
     
-    def _format_task_description(self, description):
+    def _format_task_description(self, description: str) -> str:
         """Format task description with project information."""
         formatted_description = description
         for key, value in self.project_info.items():
